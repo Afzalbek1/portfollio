@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Afzalbek Usmonov{% endblock %}</title>
+  <meta name="description" content="Afzalbek Usmonov — Backend Developer (Python/Django) portfolio va blog">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="wrap">
+      <a href="{% url 'portfolio:home' %}" class="brand">Afzalbek Usmonov</a>
+      <div class="nav-links">
+        <a href="{% url 'portfolio:home' %}#about">Men haqimda</a>
+        <a href="{% url 'portfolio:home' %}#projects">Loyihalar</a>
+        <a href="{% url 'blog:post_list' %}">Blog</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      © {% now "Y" %} Afzalbek Usmonov. Barcha huquqlar himoyalangan.
+    </div>
+  </footer>
+</body>
+</html>

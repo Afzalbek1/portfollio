@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} — Afzalbek Usmonov{% endblock %}
+
+{% block content %}
+  <article class="post-detail" style="padding-top:48px;">
+    <p><a href="{% url 'blog:post_list' %}">← Barcha maqolalar</a></p>
+
+    {% if post.cover_image %}
+      <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" class="cover">
+    {% endif %}
+
+    <h1>{{ post.title }}</h1>
+    <div class="meta">{{ post.created_at|date:"d.m.Y" }}</div>
+    <div class="content">{{ post.content }}</div>
+  </article>
+{% endblock %}
